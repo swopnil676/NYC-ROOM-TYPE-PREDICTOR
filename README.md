@@ -160,9 +160,7 @@ The project requires Python 3.10+ and the following Python libraries:
 - Matplotlib
 - Seaborn
 
-### Install Dependencies
-
-Clone the repository and install all required dependencies using:
+```
 
 ```bash
 pip install -r requirements.txt

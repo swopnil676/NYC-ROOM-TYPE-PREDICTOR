@@ -60,6 +60,7 @@ NYC-ROOM-TYPE-PREDICTOR/
 ├── script.js
 │
 ├── runtime.txt
+├── requirements.txt
 │
 └── README.md
 ```
@@ -144,6 +145,25 @@ venv\Scripts\activate
 ```bash
 pip install fastapi uvicorn pandas numpy scikit-learn joblib pydantic
 ```
+
+## 📦 Requirements
+
+The project requires Python 3.10+ and the following Python libraries:
+
+- FastAPI
+- Uvicorn
+- Scikit-learn
+- Pandas
+- NumPy
+- Joblib
+- Pydantic
+- Matplotlib
+- Seaborn
+
+```
+
+```bash
+pip install -r requirements.txt
 
 ## ▶️ Running the Application
 

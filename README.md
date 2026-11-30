@@ -1,31 +1,52 @@
 # 🏙️ NYC Room Type Predictor
 
-### Machine Learning | FastAPI | Scikit-learn | HTML | CSS | JavaScript
+### End-to-End Machine Learning Web Application
 
-A Machine Learning-powered web application that predicts the type of Airbnb accommodation in New York City based on listing details, location, pricing, availability, and host activity.
+[![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi)](https://fastapi.tiangolo.com/)
+[![Scikit-learn](https://img.shields.io/badge/Scikit--learn-Machine%20Learning-orange?logo=scikitlearn)](https://scikit-learn.org/)
+[![Render](https://img.shields.io/badge/Deployed%20on-Render-46E3B7?logo=render)](https://render.com/)
 
-The application integrates a trained Scikit-learn model with a FastAPI backend and an interactive frontend built using HTML, CSS, and JavaScript. It also displays prediction probabilities to help users understand the model's output.
+An end-to-end Machine Learning application that predicts the room type of Airbnb listings in New York City based on property characteristics, geographical location, pricing, reviews, and availability.
+
+Built using **Python, Scikit-learn, FastAPI, HTML, CSS, and JavaScript**, this project combines Machine Learning with backend API development and an interactive frontend to deliver real-time predictions.
 
 ---
 
-## 🚀 Features
+## 🌐 Live Demo
 
-- **Machine Learning Prediction:** Predicts Airbnb room types using a trained Scikit-learn pipeline.
-- **Interactive Web Interface:** Clean, responsive frontend with an NYC-inspired design.
-- **FastAPI Backend:** Provides REST API endpoints for model predictions.
-- **Input Validation:** Uses Pydantic to validate incoming prediction data.
-- **Prediction Probabilities:** Displays probabilities for all three room categories.
-- **Example Listings:** Try predefined NYC listing examples without manually entering data.
-- **API Health Status:** Checks whether the backend API is accessible.
-- **Real-Time Results:** Sends user inputs to the backend and displays prediction results dynamically.
+Try the deployed application:
 
-## 🧠 Prediction Categories
+| Service | Link |
+|---|---|
+| 🖥️ Live Website | [Open NYC Room Type Predictor](https://nyc-room-type-predictor-1-dp6t.onrender.com) |
+| ⚡ Backend API | [Open FastAPI Backend](https://nyc-room-type-predictor-q75i.onrender.com) |
+| 📚 API Documentation | [Swagger UI](https://nyc-room-type-predictor-q75i.onrender.com/docs) |
+| 💻 GitHub Repository | [View Source Code](https://github.com/swopnil676/NYC-ROOM-TYPE-PREDICTOR) |
 
-The model predicts one of the following room types:
+---
+
+## ✨ Features
+
+- **Machine Learning Prediction:** Predicts Airbnb room categories using a trained classification pipeline.
+- **Three Prediction Categories:** Entire home/apt, Private room, and Shared room.
+- **FastAPI Backend:** Provides REST API endpoints for real-time predictions.
+- **Input Validation:** Uses Pydantic to validate incoming listing information.
+- **Prediction Probabilities:** Returns probability scores for each predicted room category.
+- **Interactive Frontend:** Responsive interface built with HTML, CSS, and JavaScript.
+- **Example Listings:** Try predefined examples to explore the prediction functionality.
+- **Model Pipeline:** Integrates preprocessing and the trained ML model into one serialized pipeline.
+- **Cloud Deployment:** Frontend and backend deployed separately using Render.
+
+## 🎯 Project Objective
+
+The objective is to develop a multiclass classification system that identifies the room type of an Airbnb listing using structured property information.
+
+The model predicts one of three categories:
 
 | Room Type | Description |
 |---|---|
-| Entire home/apt | Entire apartment or home |
+| Entire home/apt | Entire apartment or house |
 | Private room | Private room within a property |
 | Shared room | Shared accommodation |
 
@@ -34,21 +55,137 @@ The model predicts one of the following room types:
 | Category | Technologies |
 |---|---|
 | Programming Language | Python |
+| Data Analysis | Pandas, NumPy |
+| Data Visualization | Matplotlib, Seaborn |
 | Machine Learning | Scikit-learn |
-| Data Processing | Pandas, NumPy |
-| Backend | FastAPI |
-| API Validation | Pydantic |
 | Model Serialization | Joblib |
+| Backend Framework | FastAPI |
+| API Server | Uvicorn |
+| Data Validation | Pydantic |
 | Frontend | HTML5, CSS3, JavaScript |
-| Dataset | NYC Airbnb 2019 |
+| Deployment | Render |
+| Version Control | Git, GitHub |
 
-## 📂 Project Structure
+## 📊 Dataset
+
+**Dataset:** NYC Airbnb Open Data (2019)
+
+The dataset contains Airbnb listing information from New York City, including geographical coordinates, pricing, room types, reviews, host information, and availability.
+
+- Total records: 48,895
+- Input features: 10
+- Target variable: `room_type`
+- Classification type: Multiclass Classification
+
+### Target Distribution
+
+| Room Type | Records |
+|---|---:|
+| Entire home/apt | 25,409 |
+| Private room | 22,326 |
+| Shared room | 1,160 |
+| **Total** | **48,895** |
+
+## 🧠 Machine Learning Workflow
+
+The project follows an end-to-end Machine Learning workflow:
+
+1. **Data Collection:** Load the NYC Airbnb dataset.
+2. **Data Cleaning:** Handle missing values and remove unnecessary columns.
+3. **Exploratory Data Analysis:** Analyze distributions, relationships, and outliers.
+4. **Feature Engineering:** Prepare numerical and categorical features.
+5. **Data Preprocessing:** Apply imputation, scaling, and categorical encoding.
+6. **Model Training:** Train multiple classification algorithms.
+7. **Model Comparison:** Compare models using Accuracy and Macro F1-score.
+8. **Hyperparameter Tuning:** Optimize Random Forest using RandomizedSearchCV.
+9. **Model Evaluation:** Evaluate the final model on unseen test data.
+10. **Model Serialization:** Save the complete pipeline using Joblib.
+11. **API Development:** Integrate the model with FastAPI.
+12. **Frontend Integration:** Connect the API with the interactive web interface.
+13. **Deployment:** Deploy the application using Render.
+
+## ⚙️ Data Preprocessing
+
+The project uses Scikit-learn's `Pipeline` and `ColumnTransformer` to create a consistent preprocessing workflow.
+
+### Numerical Features
+
+- SimpleImputer — Median strategy
+- StandardScaler — Feature scaling
+
+### Categorical Features
+
+- SimpleImputer — Most frequent strategy
+- OneHotEncoder — Categorical encoding
+
+The numerical and categorical transformations are combined using `ColumnTransformer`.
+
+## 🤖 Machine Learning Algorithms
+
+Four classification algorithms were compared:
+
+- Logistic Regression
+- Decision Tree Classifier
+- Random Forest Classifier
+- Gradient Boosting Classifier
+
+### Model Comparison
+
+| Algorithm | Accuracy | Macro F1-score |
+|---|---:|---:|
+| Logistic Regression | 65.9% | 52.2% |
+| Decision Tree | 78.2% | 64.8% |
+| Random Forest | 84.9% | 73.4% |
+| Gradient Boosting | 85.0% | 70.5% |
+
+### Final Model Selection
+
+**Random Forest Classifier**
+
+Random Forest was selected based on its higher Macro F1-score, which is important because the dataset has an imbalanced target distribution.
+
+Hyperparameter tuning was performed using `RandomizedSearchCV` with:
+
+- `n_iter = 10`
+- `cv = 3`
+- `scoring = 'f1_macro'`
+- `random_state = 42`
+
+### Final Model Performance
+
+| Metric | Score |
+|---|---:|
+| Test Accuracy | 85.51% |
+| Test Macro F1-score | 74.27% |
+
+*These are the recorded results from the training notebook.*
+
+## 🔄 Application Architecture
+
+```mermaid
+flowchart TD
+    A["User"] --> B["HTML / CSS / JavaScript"]
+    B --> C["Listing Input Form"]
+    C --> D["FastAPI Backend"]
+    D --> E["Pydantic Validation"]
+    E --> F["Model_Pipeline.pkl"]
+    F --> G["Preprocessing"]
+    G --> H["Random Forest Classifier"]
+    H --> I["Prediction + Probabilities"]
+    I --> J["JSON Response"]
+    J --> B
+    B --> K["Display Results"]
+```
+
+## 📁 Project Structure
 
 ```text
 NYC-ROOM-TYPE-PREDICTOR/
 │
-├── AB_NYC_2019.csv
+├── .vscode/
+├── __pycache__/
 │
+├── AB_NYC_2019.csv
 ├── Model_Pipeline.pkl
 │
 ├── nyc_airbnb_room_type_classification.ipynb
@@ -65,56 +202,9 @@ NYC-ROOM-TYPE-PREDICTOR/
 └── README.md
 ```
 
-## ⚙️ Machine Learning Workflow
+## 💻 Installation & Local Setup
 
-The project follows a machine learning classification workflow:
-
-1. **Data Collection:** Load the NYC Airbnb 2019 dataset.
-2. **Data Preprocessing:** Prepare numerical and categorical features.
-3. **Exploratory Data Analysis:** Explore listing distributions and feature relationships.
-4. **Feature Engineering:** Prepare relevant listing attributes for model training.
-5. **Model Training:** Train and evaluate classification models.
-6. **Pipeline Creation:** Save the trained preprocessing and prediction pipeline.
-7. **Model Serialization:** Export the pipeline using Joblib.
-8. **Deployment:** Integrate the saved model with FastAPI.
-
-The trained model is stored in `Model_Pipeline.pkl` and loaded by the backend for predictions.
-
-## 🔄 Application Architecture
-
-```mermaid
-flowchart TD
-    A["User"] --> B["HTML / CSS / JavaScript"]
-    B --> C["Listing Details"]
-    C --> D["FastAPI Backend"]
-    D --> E["Pydantic Validation"]
-    E --> F["Scikit-learn Model Pipeline"]
-    F --> G["Room Type Prediction"]
-    F --> H["Prediction Probabilities"]
-    G --> I["JSON Response"]
-    H --> I
-    I --> B
-    B --> J["Display Prediction Results"]
-```
-
-## 📊 Input Features
-
-The application accepts the following listing attributes:
-
-| Feature | Description |
-|---|---|
-| Latitude | Geographic latitude |
-| Longitude | Geographic longitude |
-| Price | Price per night in USD |
-| Minimum Nights | Minimum booking duration |
-| Number of Reviews | Total listing reviews |
-| Reviews Per Month | Average monthly reviews |
-| Host Listings Count | Number of listings managed by the host |
-| Availability 365 | Available days throughout the year |
-| Neighbourhood Group | NYC borough |
-| Neighbourhood | Specific neighbourhood |
-
-## 💻 Installation & Setup
+Follow these steps to run the project locally.
 
 ### 1. Clone the Repository
 
@@ -128,70 +218,51 @@ git clone https://github.com/swopnil676/NYC-ROOM-TYPE-PREDICTOR.git
 cd NYC-ROOM-TYPE-PREDICTOR
 ```
 
-### 3. Create a Virtual Environment (Recommended)
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate it on Windows:
+### 4. Activate the Virtual Environment
+
+**Windows:**
 
 ```powershell
 venv\Scripts\activate
 ```
 
-### 4. Install Dependencies
+**Linux / macOS:**
 
 ```bash
-pip install fastapi uvicorn pandas numpy scikit-learn joblib pydantic
+source venv/bin/activate
 ```
 
-## 📦 Requirements
-
-The project requires Python 3.10+ and the following Python libraries:
-
-- FastAPI
-- Uvicorn
-- Scikit-learn
-- Pandas
-- NumPy
-- Joblib
-- Pydantic
-- Matplotlib
-- Seaborn
-
-```
+### 5. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
+```
 
-## ▶️ Running the Application
-
-### Step 1: Start the FastAPI Backend
-
-Run the following command in your terminal:
+### 6. Start the FastAPI Backend
 
 ```bash
 uvicorn main:app --reload
 ```
 
-The backend will run at:
+Backend URL:
 
 ```text
 http://127.0.0.1:8000
 ```
 
-### Step 2: Access FastAPI Documentation
-
-Open your browser and visit:
+### 7. Access API Documentation
 
 ```text
 http://127.0.0.1:8000/docs
 ```
 
-This opens the interactive Swagger API documentation.
-
-### Step 3: Launch the Frontend
+### 8. Run the Frontend
 
 Open another terminal in the project directory:
 
@@ -199,26 +270,24 @@ Open another terminal in the project directory:
 python -m http.server 5500
 ```
 
-Visit:
+Open the following URL:
 
 ```text
 http://127.0.0.1:5500
 ```
 
-You can now enter listing details and generate predictions.
+Make sure the frontend API configuration points to your local backend when running locally.
 
 ## 🔌 API Endpoints
 
-The application provides the following endpoints:
+The FastAPI backend provides endpoints for API access and predictions.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/` | Checks backend availability |
-| POST | `/predict` | Predicts the Airbnb room type |
+| GET | `/` | Backend availability check |
+| POST | `/predict` | Predict Airbnb room type |
 
-### Prediction Request Example
-
-**POST** `/predict`
+### Example Prediction Request
 
 ```json
 {
@@ -235,7 +304,7 @@ The application provides the following endpoints:
 }
 ```
 
-### Response Example
+### Example Response
 
 ```json
 {
@@ -248,15 +317,32 @@ The application provides the following endpoints:
 }
 ```
 
-*Note: The probability values above are illustrative, not verified model output.*
+*The probability values are illustrative examples.*
 
-## 🎯 Future Improvements
+## ☁️ Deployment
 
-- Improve model performance through hyperparameter tuning.
-- Add additional model evaluation visualizations.
-- Implement interactive NYC neighbourhood maps.
-- Add more advanced feature engineering.
-- Improve deployment and API scalability.
+The application is deployed on Render using two separate services.
+
+**Frontend Deployment**
+
+https://nyc-room-type-predictor-1-dp6t.onrender.com
+
+**Backend Deployment**
+
+https://nyc-room-type-predictor-q75i.onrender.com
+
+**API Documentation**
+
+https://nyc-room-type-predictor-q75i.onrender.com/docs
+
+## 🔮 Future Improvements
+
+- Improve minority-class prediction performance.
+- Add SHAP-based model explainability.
+- Implement interactive NYC geographical visualizations.
+- Improve model performance through additional hyperparameter tuning.
+- Add more detailed model evaluation dashboards.
+- Enhance API security and deployment configuration.
 
 ## 👨‍💻 Author
 
@@ -264,11 +350,12 @@ The application provides the following endpoints:
 
 Python Developer | AI/ML Engineer
 
-- GitHub: https://github.com/swopnil676
-- LinkedIn: https://www.linkedin.com/in/swopnilbiswas/
+- GitHub: [@swopnil676](https://github.com/swopnil676)
+- LinkedIn: [Swopnil Biswas](https://www.linkedin.com/in/swopnilbiswas/)
 
 ---
 
 ⭐ If you find this project interesting, consider giving the repository a star!
 
 **Built with Python, Machine Learning, and a passion for building intelligent applications.** 🚀
+
